@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; font-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>La propuesta · Embudo de la clase gratuita de AFCademIA</title>
+<link rel="stylesheet" href="../estilos.css">
+</head>
+<body>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<div class="aviso" role="note">Propuesta de Carlos Díaz para AFCademIA · <a href="../">Volver a la landing</a></div>
+<main id="contenido" class="doc">
+  <p class="antetitulo">Propuesta para AFCademIA · diciembre de 2026</p>
+  <h1>Un embudo para la clase gratuita</h1>
+  <p class="entrada">La clase gratuita de 30 minutos es la mejor puerta de entrada de AFCademIA. Hoy se pide por enlace, correo o teléfono. Esta propuesta la convierte en un recorrido completo: la persona reserva sola en dos pasos, le llegan los correos adecuados en cada momento y AFCademIA sabe qué canal le trae alumnos.</p>
+  <p><a class="boton" href="../#reserva">Probar la reserva</a></p>
+
+  <h2>El recorrido</h2>
+  <ol class="recorrido">
+    <li><div><b>Landing centrada en la clase.</b> Un solo objetivo por página: reservar. Con un ejemplo real del sector (una incidencia que se gestiona sola) para que se entienda en segundos qué van a ver.</div></li>
+    <li><div><b>Formulario corto.</b> Nombre, email, teléfono opcional y número de comunidades, con su consentimiento. Los errores se explican campo a campo.</div></li>
+    <li><div><b>Elige día y hora.</b> Huecos reales de la agenda; sin idas y venidas por correo.</div></li>
+    <li><div><b>Confirmación con calendario.</b> Un toque para añadirla al calendario y qué preparar para aprovecharla.</div></li>
+    <li><div><b>Correos automáticos.</b> Confirmación, recordatorio, seguimiento con la oferta de cursos y una segunda oportunidad para quien no se conectó.</div></li>
+  </ol>
+
+  <h2>Los correos</h2>
+  <p>Textos propuestos para que AFCademIA los revise. Entre corchetes, lo que se rellena con los datos de cada persona.</p>
+  <div class="correos">
+    <article><p class="cuando">1 · Al momento de reservar</p><h3>Tu clase gratuita es el [día] a las [hora]</h3><p>Hola, [nombre]: ya tienes tu plaza en la clase gratuita de AFCademIA, 30 minutos por videollamada.</p><p>Para aprovecharla, piensa en la tarea que más tiempo os quita cada semana. La usaremos de ejemplo.</p></article>
+    <article><p class="cuando">2 · El día antes</p><h3>Mañana a las [hora]: tu clase de automatización</h3><p>Te recordamos la clase de mañana. Este es tu enlace: [enlace de la videollamada].</p><p>Si al final no te viene bien, cámbiala en un minuto.</p></article>
+    <article><p class="cuando">3 · Al día siguiente de la clase</p><h3>Lo que vimos ayer y el siguiente paso</h3><p>Gracias por tu tiempo. Te dejamos el resumen y las oportunidades de mejora de tu despacho.</p><p>Si quieres seguir, los cursos son 100&nbsp;% online, a tu ritmo y bonificables por FUNDAE.</p></article>
+    <article><p class="cuando">4 · Si no pudo conectarse</p><h3>¿Buscamos otro hueco para tu clase?</h3><p>Ayer no coincidimos. Pasa a menudo con el ritmo de un despacho, así que te dejamos elegir otro día.</p><p>Son 30 minutos, gratis y sin compromiso.</p></article>
+  </div>
+
+  <h2>Cómo se pondría en marcha</h2>
+  <p>Con las mismas herramientas que AFCademIA enseña, para que el propio embudo sirva de ejemplo en sus clases:</p>
+  <div class="tabla-scroll"><table>
+    <thead><tr><th scope="col">Pieza</th><th scope="col">Opción con Microsoft 365</th><th scope="col">Opción propia</th></tr></thead>
+    <tbody>
+      <tr><td>Agenda y videollamada</td><td>Microsoft Bookings con Teams, si su plan lo incluye</td><td>Agenda propia conectada a su calendario</td></tr>
+      <tr><td>Recibir la reserva</td><td>Flujo de Power Automate</td><td>Pequeño servidor con su base de datos</td></tr>
+      <tr><td>Correos</td><td>Desde su cuenta de Outlook</td><td>Servicio de envío con su dominio</td></tr>
+      <tr><td>Contactos</td><td>Lista de Microsoft o su CRM</td><td>Panel propio con los contactos y su estado</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Cómo se mide</h2>
+  <p>Visitas a la landing → formulario empezado → día y hora elegidos → clase reservada → asistió → compró un curso. Cada contacto guarda su origen (LinkedIn, correo, colegios de administradores…) para saber qué canal trae alumnos, no solo visitas. La analítica se activa solo con el consentimiento de cookies.</p>
+
+  <h2>Tres mejoras rápidas en la web actual</h2>
+  <div class="caja"><h3>El aviso de cookies muestra textos de plantilla</h3><p>Aparecen marcadores sin rellenar como {title} o {vendor_count}. Da imagen de descuido justo en lo primero que se ve, y conviene corregirlo cuanto antes.</p></div>
+  <div class="caja"><h3>La clase gratuita no tiene formulario</h3><p>Se pide por enlace, correo o teléfono. Un formulario corto con día y hora convierte más y deja el contacto registrado con su consentimiento.</p></div>
+  <div class="caja"><h3>Enlaces que no llevan a donde dicen</h3><p>«Zona Partners» vuelve a la portada y hay enlaces repetidos en el pie. Arreglarlo evita la sensación de web a medio hacer.</p></div>
+
+  <h2 id="privacidad">Privacidad en esta propuesta</h2>
+  <p>En esta demostración los datos del formulario no salen de tu navegador: no se envían ni se guardan en ningún servidor, y se borran al cerrar la pestaña. La página no usa cookies ni analítica.</p>
+  <p>En la versión real, el formulario mostraría la información básica de protección de datos de AFCademIA (responsable, finalidad, base legal, plazo de conservación y derechos) con el enlace a su política de privacidad, que revisa AFCademIA.</p>
+
+  <h2>Qué es provisional</h2>
+  <ul>
+    <li>Colores, logotipo y tipografía: a falta de la marca de AFCademIA en vectorial.</li>
+    <li>Días y horas: son de ejemplo.</li>
+    <li>Textos de la landing: los de la web actual de AFCademIA, reordenados. Los de los correos son nuevos y los revisa AFCademIA.</li>
+  </ul>
+  <p>Preparado por Carlos Díaz.</p>
+</main>
+</body>
+</html>

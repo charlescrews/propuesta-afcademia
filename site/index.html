@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Clase gratuita de automatización para despachos · Propuesta para AFCademIA</title>
+<link rel="preload" href="fonts/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<div class="aviso" role="note">Propuesta de Carlos Díaz para AFCademIA. Los datos del formulario no salen de tu navegador. <a href="propuesta/">Ver la propuesta completa</a></div>
+
+<header class="envoltura cabecera">
+  <a class="marca" href="./">AFCadem<span>IA</span></a>
+  <a class="boton" href="#reserva">Reservar<span class="solo-ancho">&nbsp;mi clase gratuita</span></a>
+</header>
+
+<main id="contenido">
+  <section class="envoltura portada" aria-labelledby="titulo">
+    <div>
+      <p class="antetitulo">Clase gratuita · 30 minutos · online</p>
+      <h1 id="titulo">Mira en directo cómo se automatiza tu despacho de administración de fincas</h1>
+      <p class="entrada">Una demo con ejemplos del sector y una evaluación de dónde puede ganar tiempo tu despacho. Sin conocimientos técnicos y sin presión comercial.</p>
+      <div class="acciones">
+        <a class="boton grande" href="#reserva">Reservar mi clase gratuita</a>
+        <span>Eliges tú el día y la hora</span>
+      </div>
+    </div>
+    <figure class="ejemplo">
+      <figcaption>Ejemplo de la clase: una incidencia que se gestiona sola</figcaption>
+      <ol class="pasos">
+        <li><span class="num" aria-hidden="true">1</span><div><b>Outlook</b><p>Llega el correo de un vecino: «Hay una fuga en el garaje del portal 3».</p></div></li>
+        <li><span class="num" aria-hidden="true">2</span><div><b>Power Automate</b><p>Se registra la incidencia en la lista de esa comunidad.</p></div></li>
+        <li><span class="num" aria-hidden="true">3</span><div><b>Teams</b><p>Aviso al fontanero con los datos y la foto.</p></div></li>
+        <li><span class="num" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>Outlook</b><p>Respuesta al vecino: «Ya hemos avisado al fontanero».</p></div></li>
+      </ol>
+      <p class="nota">Ejemplo ilustrativo de los que se ven en la demo.</p>
+    </figure>
+  </section>
+
+  <section class="banda" id="reserva" aria-labelledby="titulo-reserva">
+    <div class="envoltura reserva">
+      <div>
+        <h2 id="titulo-reserva">Qué te llevas en 30 minutos</h2>
+        <ul class="lista">
+          <li><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#17795E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Una demo en vivo</b> con ejemplos prácticos del día a día de un despacho.</span></li>
+          <li><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#17795E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Una evaluación personalizada</b> de dónde puedes ganar tiempo en tu despacho.</span></li>
+          <li><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#17795E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Respuesta a tus dudas</b>, sin compromiso y sin presión comercial.</span></li>
+        </ul>
+        <p class="destacado">Si después quieres formarte, los cursos son <b>100&nbsp;% online, a tu ritmo y bonificables por FUNDAE</b>. AFCademIA te ayuda con la gestión.</p>
+      </div>
+
+      <div class="panel" id="panel">
+        <!-- Paso 1: datos -->
+        <form id="paso1" novalidate aria-labelledby="t1">
+          <h3 id="t1">Reserva tu clase gratuita</h3>
+          <div class="progreso" aria-hidden="true"><span class="hecho"></span><span></span></div>
+          <p class="paso-txt">Paso 1 de 2 · Después eliges día y hora</p>
+          <div class="resumen-error" id="resumen-error" role="alert" tabindex="-1"></div>
+          <div class="campo">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" name="nombre" type="text" autocomplete="name" maxlength="80" required aria-describedby="e-nombre">
+            <p class="error" id="e-nombre"></p>
+          </div>
+          <div class="campo">
+            <label for="email">Email del despacho</label>
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required aria-describedby="e-email">
+            <p class="error" id="e-email"></p>
+          </div>
+          <div class="campo">
+            <label for="tel">Teléfono <small>(opcional, por si hay que cambiar la hora)</small></label>
+            <input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" aria-describedby="e-tel">
+            <p class="error" id="e-tel"></p>
+          </div>
+          <div class="campo">
+            <label for="comunidades">¿Cuántas comunidades gestionáis?</label>
+            <select id="comunidades" name="comunidades" required aria-describedby="e-comunidades">
+              <option value="">Elige una opción</option>
+              <option>Menos de 50</option>
+              <option>De 50 a 150</option>
+              <option>Más de 150</option>
+            </select>
+            <p class="error" id="e-comunidades"></p>
+          </div>
+          <div class="consentimiento">
+            <input id="acepto" name="acepto" type="checkbox" required aria-describedby="e-acepto">
+            <label for="acepto">Acepto que AFCademIA use estos datos para organizar la clase y contactarme sobre ella. Más información en la <a href="propuesta/#privacidad">política de privacidad</a>.</label>
+          </div>
+          <p class="error" id="e-acepto"></p>
+          <button class="boton grande ancho" type="submit">Continuar: elegir día y hora</button>
+          <noscript><p>Para reservar hace falta JavaScript. También puedes escribir a cursos@afcademia.com.</p></noscript>
+        </form>
+
+        <!-- Paso 2: día y hora -->
+        <section id="paso2" hidden aria-labelledby="t2">
+          <h3 id="t2" tabindex="-1">Elige cuándo te viene bien</h3>
+          <div class="progreso" aria-hidden="true"><span class="hecho"></span><span class="hecho"></span></div>
+          <p class="paso-txt">Paso 2 de 2 · 30 minutos por videollamada, hora de Madrid. Huecos de ejemplo.</p>
+          <fieldset><legend>Día</legend><div class="opciones dias" id="dias"></div></fieldset>
+          <fieldset><legend>Hora</legend><div class="opciones horas" id="horas"></div></fieldset>
+          <p class="resumen-elegido" id="elegido" aria-live="polite"></p>
+          <p class="error" id="e-hueco"></p>
+          <div class="fila-botones">
+            <button class="boton grande" type="button" id="confirmar">Confirmar mi clase</button>
+            <button class="enlace-boton" type="button" id="volver1">Volver a mis datos</button>
+          </div>
+        </section>
+
+        <!-- Paso 3: hecho -->
+        <section id="paso3" hidden aria-labelledby="t3">
+          <span class="hecho-icono" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <h3 id="t3" tabindex="-1">Clase reservada</h3>
+          <p id="confirmacion"></p>
+          <div class="fila-botones">
+            <a class="boton borde" id="calendario" href="#reserva" download="clase-afcademia.ics">Añadir a mi calendario</a>
+            <button class="enlace-boton" type="button" id="cambiar">Cambiar el día o la hora</button>
+          </div>
+          <div class="correo" aria-labelledby="t-correo">
+            <p class="de">Así es el correo que te llega al momento (en la propuesta no se envía)</p>
+            <h4 id="t-correo"></h4>
+            <p id="c-saludo"></p>
+            <p id="c-cuerpo"></p>
+            <p>Para aprovecharla, piensa en la tarea que más tiempo os quita cada semana en el despacho. La usaremos de ejemplo.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="envoltura seccion" aria-labelledby="titulo-auto">
+    <h2 id="titulo-auto">Lo que se puede automatizar en un despacho</h2>
+    <div class="cuadricula">
+      <article class="tarjeta"><h3>Incidencias</h3><p>Del aviso del vecino al proveedor, sin copiar y pegar.</p></article>
+      <article class="tarjeta"><h3>Comunicaciones</h3><p>Respuestas y avisos a propietarios con Outlook y Teams.</p></article>
+      <article class="tarjeta"><h3>Cobros</h3><p>Seguimiento de recibos con Excel avanzado y Make.</p></article>
+      <article class="tarjeta"><h3>Documentación</h3><p>ChatGPT aplicado a borradores y documentos del despacho.</p></article>
+    </div>
+  </section>
+
+  <section class="envoltura preguntas" aria-labelledby="titulo-faq">
+    <h2 id="titulo-faq">Preguntas frecuentes</h2>
+    <div>
+      <details><summary>¿Necesito experiencia previa en automatización?</summary><p>No. Está pensado para personas sin conocimientos técnicos, con tutoriales paso a paso y soporte personalizado. Basta con saber usar el programa de gestión que ya tenéis.</p></details>
+      <details><summary>¿La clase tiene algún coste?</summary><p>No. Son 30 minutos gratuitos y sin compromiso.</p></details>
+      <details><summary>¿Los cursos están bonificados por FUNDAE?</summary><p>Sí. La empresa puede recuperar el coste con sus créditos de formación y AFCademIA ayuda con la gestión.</p></details>
+      <details><summary>¿Cuánto tiempo tengo que dedicar después?</summary><p>Es flexible: desde unos 30 minutos al día hasta bloques más largos el fin de semana. El contenido está disponible a cualquier hora y desde cualquier dispositivo.</p></details>
+    </div>
+  </section>
+
+  <section class="cierre" aria-labelledby="titulo-cierre">
+    <div class="envoltura">
+      <div>
+        <h2 id="titulo-cierre">¿Lo vemos con un caso de tu despacho?</h2>
+        <p>30 minutos, online y sin compromiso.</p>
+      </div>
+      <a class="boton grande" href="#reserva">Reservar mi clase gratuita</a>
+    </div>
+  </section>
+</main>
+
+<footer class="envoltura pie">
+  <p>AFCademIA · Calle Steve Jobs 2, Oficina 9, 29590 Málaga · <a href="mailto:cursos@afcademia.com">cursos@afcademia.com</a> · <a href="tel:+34661239319">661 239 319</a><br>Empresa emergente certificada por ENISA</p>
+  <nav aria-label="Legal"><a href="propuesta/#privacidad">Privacidad</a><a href="propuesta/">Sobre esta propuesta</a></nav>
+</footer>
+<script src="reserva.js"></script>
+</body>
+</html>
