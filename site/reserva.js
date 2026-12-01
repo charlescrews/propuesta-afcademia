@@ -1,10 +1,12 @@
 /* Reserva de la clase gratuita en dos pasos.
-   En la propuesta los datos se quedan en este navegador (sessionStorage) y no se envían.
-   Para ponerla en marcha, ENVIO apunta al flujo que recibe la reserva (por ejemplo, un flujo
-   de Power Automate con disparador HTTP o la reserva de Microsoft Bookings). */
+   Modo real: con ENVIO y TURNSTILE_SITEKEY, la reserva va al servidor de la demo (carpeta worker/),
+   que envía la confirmación por correo a quien reserva y el aviso a Carlos.
+   Modo propuesta: con ENVIO = null, los datos se quedan en este navegador y no se envían. */
 (function () {
   'use strict';
-  var ENVIO = null; // p. ej. 'https://…' cuando AFCademIA tenga el flujo; mientras, modo propuesta
+  var ENVIO = null;            // p. ej. 'https://reservas-afcademia.TU-SUBDOMINIO.workers.dev/reserva'
+  var TURNSTILE_SITEKEY = '';  // clave pública del widget de Cloudflare Turnstile
+  var REAL = !!(ENVIO && TURNSTILE_SITEKEY);
   var HORAS = ['9:30', '12:00', '16:30'];
   var DURACION_MIN = 30;
   // Festivos nacionales y de Andalucía que caen entre semana en los próximos meses
@@ -31,6 +33,32 @@
     return out;
   }
   function fechaLarga(isoDia) { var p = isoDia.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2], 12); return SEM_L[d.getDay()] + ' ' + d.getDate() + ' de ' + MES[d.getMonth()]; }
+
+  /* ---------- Verificación anti-robots (solo en modo real) ---------- */
+  var tsToken = '', tsWidget = null, ESPERA = 'Un momento: estamos comprobando que no eres un robot. Vuelve a pulsar en unos segundos.';
+  window.afcTurnstileListo = function () { pintarTurnstile(); };
+  function cargarTurnstile() {
+    var sc = document.createElement('script');
+    sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=afcTurnstileListo';
+    sc.async = true; document.head.appendChild(sc);
+  }
+  function pintarTurnstile() {
+    if (!REAL || !window.turnstile || tsWidget !== null || $('paso2').hidden) return;
+    tsWidget = window.turnstile.render('#turnstile', {
+      sitekey: TURNSTILE_SITEKEY, language: 'es', theme: 'light', size: 'flexible',
+      callback: function (t) { tsToken = t; if ($('e-hueco').textContent === ESPERA) $('e-hueco').textContent = ''; },
+      'expired-callback': function () { tsToken = ''; },
+      'error-callback': function () { tsToken = ''; }
+    });
+  }
+  function reiniciarTurnstile() { tsToken = ''; if (window.turnstile && tsWidget !== null) window.turnstile.reset(tsWidget); }
+  if (REAL) cargarTurnstile();
+  else {
+    $('aviso-texto').textContent = 'Propuesta de Carlos Díaz para AFCademIA. Los datos del formulario no salen de tu navegador.';
+    $('acepto-texto').textContent = 'Acepto que AFCademIA use estos datos para organizar la clase y contactarme sobre ella.';
+    $('correo-de').textContent = 'Así es el correo que te llega al momento (en la propuesta no se envía)';
+    $('turnstile').hidden = true;
+  }
 
   function mostrar(paso) {
     ['paso1', 'paso2', 'paso3'].forEach(function (id, i) { $(id).hidden = (i + 1) !== paso; });
@@ -65,7 +93,7 @@
     }
     res.textContent = '';
     estado.datos = { nombre: texto($('nombre').value, 80), email: texto($('email').value, 120), tel: texto($('tel').value, 20), comunidades: texto($('comunidades').value, 30), acepto: true };
-    guardar(); pintarHuecos(); mostrar(2); $('t2').focus();
+    guardar(); pintarHuecos(); mostrar(2); pintarTurnstile(); $('t2').focus();
   });
 
   /* ---------- Paso 2: día y hora ---------- */
@@ -91,19 +119,28 @@
 
   $('confirmar').addEventListener('click', function () {
     if (!estado.dia || !estado.hora) { $('e-hueco').textContent = !estado.dia ? 'Elige un día.' : 'Elige una hora.'; return; }
-    var reserva = { datos: estado.datos, dia: estado.dia, hora: estado.hora };
-    if (ENVIO) {
-      fetch(ENVIO, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(reserva) })
-        .then(function (r) { if (!r.ok) throw new Error(); terminar(); })
-        .catch(function () { $('e-hueco').textContent = 'No se ha podido reservar. Inténtalo de nuevo o escribe a cursos@afcademia.com.'; });
-    } else terminar();
+    if (!REAL) { terminar(); return; }
+    if (!tsToken) { $('e-hueco').textContent = ESPERA; return; }
+    var b = $('confirmar'), reserva = { datos: estado.datos, dia: estado.dia, hora: estado.hora, turnstile: tsToken, web: $('web').value };
+    b.disabled = true; b.setAttribute('aria-busy', 'true'); b.textContent = 'Reservando…';
+    fetch(ENVIO, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(reserva) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, j: j }; }); })
+      .then(function (res) {
+        if (res.status === 200) { terminar(); return; }
+        var m = { 429: 'Hoy ya se han hecho muchas reservas de prueba. Inténtalo mañana.', 403: 'No hemos podido comprobar que no eres un robot. Inténtalo de nuevo.', 502: 'No hemos podido enviar el correo. Inténtalo de nuevo en unos minutos.' };
+        $('e-hueco').textContent = m[res.status] || (res.j && res.j.error === 'dia' ? 'Ese día ya no está disponible: elige otro.' : 'Revisa tus datos e inténtalo de nuevo.');
+        reiniciarTurnstile();
+      })
+      .catch(function () { $('e-hueco').textContent = 'Sin conexión: no se ha podido reservar. Inténtalo de nuevo.'; reiniciarTurnstile(); })
+      .then(function () { b.disabled = false; b.removeAttribute('aria-busy'); b.textContent = 'Confirmar mi clase'; });
   });
 
   /* ---------- Paso 3: confirmación, calendario y correo ---------- */
   function terminar() { estado.hecho = true; guardar(); pintarHecho(); mostrar(3); $('t3').focus(); }
   function pintarHecho() {
     var cuando = fechaLarga(estado.dia) + ' a las ' + estado.hora;
-    $('confirmacion').textContent = 'Te esperamos el ' + cuando + '. Te llegará la invitación con el enlace de la videollamada a ' + estado.datos.email + '.';
+    $('confirmacion').textContent = REAL ? 'Te esperamos el ' + cuando + '. Te hemos enviado la confirmación a ' + estado.datos.email + ' (mira también en correo no deseado).'
+      : 'Te esperamos el ' + cuando + '. Te llegará la invitación con el enlace de la videollamada a ' + estado.datos.email + '.';
     $('t-correo').textContent = 'Asunto: Tu clase gratuita es el ' + cuando;
     $('c-saludo').textContent = 'Hola, ' + estado.datos.nombre + ':';
     $('c-cuerpo').textContent = 'Ya tienes tu plaza en la clase gratuita de AFCademIA: ' + cuando + ', 30 minutos por videollamada.';
@@ -127,13 +164,13 @@
       'BEGIN:VALARM', 'TRIGGER:-PT1H', 'ACTION:DISPLAY', 'DESCRIPTION:Clase gratuita de AFCademIA', 'END:VALARM',
       'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
   }
-  $('cambiar').addEventListener('click', function () { estado.hecho = false; guardar(); pintarHuecos(); mostrar(2); $('t2').focus(); });
+  $('cambiar').addEventListener('click', function () { estado.hecho = false; guardar(); pintarHuecos(); mostrar(2); reiniciarTurnstile(); pintarTurnstile(); $('t2').focus(); });
 
   /* Al volver a la página se continúa donde se dejó */
   if (estado.datos) {
     ['nombre', 'email', 'tel', 'comunidades'].forEach(function (n) { $(n).value = estado.datos[n] || ''; });
     $('acepto').checked = estado.datos.acepto === true;
     if (estado.hecho && estado.dia && estado.hora) { pintarHecho(); mostrar(3); }
-    else { pintarHuecos(); mostrar(2); }
+    else { pintarHuecos(); mostrar(2); pintarTurnstile(); }
   }
 })();

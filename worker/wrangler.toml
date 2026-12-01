@@ -1,0 +1,23 @@
+# Servidor de reservas de la demo de AFCademIA (Cloudflare Workers, plan gratuito)
+name = "reservas-afcademia"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://charlescrews.github.io"
+ALLOWED_HOSTNAME = "charlescrews.github.io"
+# Remitente con un dominio verificado en Resend, p. ej. "AFCademIA demo <reservas@tudominio.es>"
+FROM_EMAIL = "CAMBIAR: Demo AFCademIA <reservas@tu-dominio>"
+MAX_DIA = "20"
+
+# Contador de reservas por día (para el límite). Crea el espacio con:
+#   npx wrangler kv namespace create RESERVAS_KV
+# y pega aquí el id que te devuelve.
+[[kv_namespaces]]
+binding = "RESERVAS_KV"
+id = "CAMBIAR_POR_EL_ID_DEL_KV"
+
+# Secretos: NO van aquí. Se guardan con:
+#   npx wrangler secret put TURNSTILE_SECRET
+#   npx wrangler secret put RESEND_API_KEY
+#   npx wrangler secret put NOTIFY_TO

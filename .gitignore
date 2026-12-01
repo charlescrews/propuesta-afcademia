@@ -1,0 +1,5 @@
+# Secretos y archivos locales: nunca al repositorio
+.env
+.dev.vars
+node_modules/
+.wrangler/

@@ -125,3 +125,6 @@ details p{margin:0 0 18px;color:var(--suave)}
 .resumen-elegido{margin:0 0 10px;font-weight:700}
 .doc .boton{margin-top:8px}
 @media (max-width:480px){.solo-ancho{display:none}}
+.trampa{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.turnstile{margin:0 0 14px;min-height:0}
+.boton[disabled]{opacity:.7;cursor:progress}

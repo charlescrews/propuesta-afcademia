@@ -1,0 +1,4 @@
+# Copia este archivo como .dev.vars para probar en local (no se sube al repositorio)
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+RESEND_API_KEY=re_xxxxxxxx
+NOTIFY_TO=tu-correo@ejemplo.com
