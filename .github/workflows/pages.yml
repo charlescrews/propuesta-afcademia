@@ -1,4 +1,6 @@
 # Publica la propuesta (carpeta site) en GitHub Pages con HTTPS cada vez que cambia.
+# Dos trabajos separados: si se sube y se publica en el mismo, a veces la publicación
+# busca el paquete antes de que GitHub lo tenga listo (actions/deploy-pages#451).
 name: Publicar la propuesta
 on:
   push:
@@ -7,17 +9,12 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
-  publicar:
+  preparar:
     runs-on: ubuntu-24.04
-    environment:
-      name: github-pages
-      url: ${{ steps.despliegue.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -28,5 +25,17 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
+
+  publicar:
+    needs: preparar
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
       - id: despliegue
         uses: actions/deploy-pages@v5
